@@ -48,6 +48,7 @@ jobs:
 
       - name: Prepare Laravel test environment
         run: |
+          mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/testing storage/framework/views storage/logs bootstrap/cache
           cp .env.example .env
           php artisan key:generate
 
