@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "project": "HappinessPath",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Authenticate users across registration, login, and locale-aware redirects",
+      "type": "functional",
+      "description": "Users can register and log in while respecting active locale middleware and role-based post-login dashboard redirects.",
+      "status": "implemented",
+      "priority": "Must",
+      "acceptance_criteria": [
+        { "given": "A valid user registers or logs in", "when": "Authentication completes", "then": "User is redirected to their role-appropriate dashboard with active locale preserved" }
+      ],
+      "owner": "ldo11",
+      "source": "routes/web.php",
+      "version": 1,
+      "inferred": true,
+      "tags": ["auth", "locale"]
+    },
+    {
+      "id": "REQ-002",
+      "title": "Enforce role-based access control across Admin, Consultant, Translator, and User panels",
+      "type": "nfr",
+      "nfr_category": "security",
+      "description": "Panel routes and management actions restrict access based on user role and permissions.",
+      "status": "implemented",
+      "priority": "Must",
+      "acceptance_criteria": [
+        { "given": "A non-admin user requests admin/consultant/translator routes", "when": "Authorization middleware runs", "then": "Access is denied (HTTP 403 or redirect to login)" }
+      ],
+      "owner": "ldo11",
+      "source": "routes/admin.php",
+      "version": 1,
+      "depends_on": ["REQ-001"],
+      "inferred": true,
+      "tags": ["rbac", "security"]
+    },
+    {
+      "id": "REQ-003",
+      "title": "Score 30-question personal assessment across Heart, Will, and Wisdom pillars",
+      "type": "functional",
+      "description": "Users complete the self-assessment flow and receive computed pillar scores persisted for mission personalization.",
+      "status": "implemented",
+      "priority": "Must",
+      "acceptance_criteria": [
+        { "given": "A user submits assessment answers", "when": "Scoring logic executes", "then": "Pillar scores calculate accurately and persist to the assessment record" }
+      ],
+      "owner": "ldo11",
+      "source": "tests/Unit/AssessmentScoreTest.php",
+      "version": 1,
+      "inferred": true,
+      "tags": ["assessment", "core"]
+    },
+    {
+      "id": "REQ-004",
+      "title": "Manage daily missions, mission sets, and consultant assignment workflows",
+      "type": "functional",
+      "description": "Consultants manage mission sets and assign them to users; users track daily mission completion and progress.",
+      "status": "implemented",
+      "priority": "Should",
+      "acceptance_criteria": [
+        { "given": "A consultant assigns a mission set to an active user", "when": "User views daily missions", "then": "Assigned missions appear and completion updates user progress" }
+      ],
+      "owner": "ldo11",
+      "source": "routes/consultant.php",
+      "version": 1,
+      "depends_on": ["REQ-002"],
+      "inferred": true,
+      "tags": ["missions", "consultant"]
+    },
+    {
+      "id": "REQ-005",
+      "title": "Support consultations, pain point approval workflow, and multilingual translation review",
+      "type": "functional",
+      "description": "Users submit pain points and consultation threads; consultants manage availability/approvals; translators review multilingual content.",
+      "status": "implemented",
+      "priority": "Should",
+      "acceptance_criteria": [
+        { "given": "Content or pain point submitted by user", "when": "Consultant or translator reviews item", "then": "Workflow status transitions persist and localized views render correctly" }
+      ],
+      "owner": "ldo11",
+      "source": "routes/translator.php",
+      "version": 1,
+      "depends_on": ["REQ-002"],
+      "inferred": true,
+      "tags": ["i18n", "consultations"]
+    },
+    {
+      "id": "REQ-006",
+      "title": "Manage guided meditation/video content CRUD for consultants",
+      "type": "functional",
+      "description": "Consultants create, update, and manage guided video/meditation assets verified by unit and feature tests.",
+      "status": "implemented",
+      "priority": "Could",
+      "acceptance_criteria": [
+        { "given": "Authorized consultant submits valid video metadata", "when": "CRUD action runs", "then": "Video record persists and validates attributes" }
+      ],
+      "owner": "ldo11",
+      "source": "tests/Feature/Consultant/VideoManagementTest.php",
+      "version": 1,
+      "depends_on": ["REQ-002"],
+      "inferred": true,
+      "tags": ["media", "crud"]
+    }
+  ]
+}

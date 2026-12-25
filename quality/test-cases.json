@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "title": "Verify user registration, login, and locale-aware redirect flows",
+      "req_ids": ["REQ-001"],
+      "req_versions": { "REQ-001": 1 },
+      "level": "integration",
+      "test_type": "functional",
+      "technique": "use-case",
+      "risk_priority": "P0",
+      "automation_status": "automated",
+      "automation_ref": "tests/Feature/Auth/RegistrationAndLoginTest.php",
+      "steps": ["Execute Auth feature tests covering registration, login, and locale redirects"],
+      "expected_result": "Authenticated sessions persist and redirect cleanly with active locale"
+    },
+    {
+      "id": "TC-002",
+      "title": "Verify role-based panel access control across all user roles",
+      "req_ids": ["REQ-002"],
+      "req_versions": { "REQ-002": 1 },
+      "level": "integration",
+      "test_type": "security",
+      "technique": "decision-table",
+      "risk_priority": "P0",
+      "automation_status": "automated",
+      "automation_ref": "tests/Feature/AccessControl/RolePermissionTest.php",
+      "steps": ["Run PanelAccessTest and RolePermissionTest"],
+      "expected_result": "Unauthorized roles are blocked from privileged panel routes"
+    },
+    {
+      "id": "TC-003",
+      "title": "Verify assessment scoring math and full assessment flow",
+      "req_ids": ["REQ-003"],
+      "req_versions": { "REQ-003": 1 },
+      "level": "unit",
+      "test_type": "functional",
+      "technique": "boundary-value-analysis",
+      "risk_priority": "P0",
+      "automation_status": "automated",
+      "automation_ref": "tests/Unit/AssessmentScoreTest.php",
+      "steps": ["Run AssessmentScoreTest and AssessmentFlowTest"],
+      "expected_result": "Pillar scores match expected calculation rules"
+    },
+    {
+      "id": "TC-004",
+      "title": "Verify consultant mission set assignment and user daily mission tracking",
+      "req_ids": ["REQ-004"],
+      "req_versions": { "REQ-004": 1 },
+      "level": "integration",
+      "test_type": "functional",
+      "technique": "state-transition",
+      "risk_priority": "P1",
+      "automation_status": "automated",
+      "automation_ref": "tests/Feature/Consultant/MissionSetAssignmentTest.php",
+      "steps": ["Run MissionSetAssignmentTest and DailyMissionTest"],
+      "expected_result": "Assigned mission sets populate daily missions accurately"
+    },
+    {
+      "id": "TC-005",
+      "title": "Verify consultation threads, pain point approval, and translation workflows",
+      "req_ids": ["REQ-005"],
+      "req_versions": { "REQ-005": 1 },
+      "level": "integration",
+      "test_type": "functional",
+      "technique": "use-case",
+      "risk_priority": "P1",
+      "automation_status": "automated",
+      "automation_ref": "tests/Feature/Translator/TranslationTest.php",
+      "steps": ["Run ConsultationFeatureTest, PainPointFlowTest, and TranslationTest"],
+      "expected_result": "Approvals, threads, and translations persist cleanly"
+    },
+    {
+      "id": "TC-006",
+      "title": "Verify guided meditation video unit and consultant management CRUD",
+      "req_ids": ["REQ-006"],
+      "req_versions": { "REQ-006": 1 },
+      "level": "unit",
+      "test_type": "functional",
+      "technique": "equivalence-partitioning",
+      "risk_priority": "P2",
+      "automation_status": "automated",
+      "automation_ref": "tests/Unit/VideoTest.php",
+      "steps": ["Run VideoTest and VideoManagementTest"],
+      "expected_result": "Video attributes validate and CRUD persists"
+    },
+    {
+      "id": "TC-007",
+      "title": "Execute Playwright end-to-end admin user management journey",
+      "req_ids": ["REQ-001", "REQ-002"],
+      "req_versions": { "REQ-001": 1, "REQ-002": 1 },
+      "level": "system",
+      "test_type": "functional",
+      "technique": "use-case",
+      "risk_priority": "P1",
+      "automation_status": "automated",
+      "automation_ref": "tests/e2e/user-flows.spec.ts",
+      "steps": ["Run Playwright user-flows.spec.ts against seeded local server"],
+      "expected_result": "Admin user creation and critical E2E journeys succeed"
+    }
+  ]
+}

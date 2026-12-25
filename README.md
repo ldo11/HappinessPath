@@ -273,3 +273,19 @@ Dự án này được cấp phép theo Giấy phép MIT.
 ---
 
 **Xây dựng với lòng trắc ẩn và sự quan tâm đến sức khỏe tâm thần** 🌱
+
+---
+
+## Quality & Traceability (`Quality-app-skill`)
+
+This repository applies [`Quality-app-skill`](https://github.com/ldo11/Quality-app-skill) under [`quality/`](quality/):
+
+- **Requirements**: [`quality/requirements.json`](quality/requirements.json) (6 inferred functional/NFR requirements).
+- **Test Cases**: [`quality/test-cases.json`](quality/test-cases.json) (7 mapped PHPUnit + Playwright TCs, zero orphans).
+- **Design Review (Read-Only)**: [`quality/design-review-report.md`](quality/design-review-report.md).
+- **Traceability Matrix**: [`quality/traceability-matrix.html`](quality/traceability-matrix.html).
+- **CI Workflow**: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) validates `quality/`, uploads `traceability-matrix.html`, and runs PHPUnit on SQLite `:memory:` emitting JUnit XML.
+
+## License
+
+MIT © 2026 [ldo11](LICENSE)

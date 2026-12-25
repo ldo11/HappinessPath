@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-tests:
+    name: Quality Traceability & PHPUnit (SQLite In-Memory)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate quality specs and generate baseline HTML matrix
+        run: |
+          python3 .agents/skills/quality-app/scripts/quality.py validate quality
+          python3 .agents/skills/quality-app/scripts/quality.py matrix quality --out quality/traceability-matrix.html
+
+      - name: Upload traceability matrix artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: traceability-matrix
+          path: quality/traceability-matrix.html
+          retention-days: 30
+
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: mbstring, xml, sqlite3, pdo_sqlite, intl, gd
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Prepare Laravel test environment
+        run: |
+          mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/testing storage/framework/views storage/logs bootstrap/cache
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Run PHPUnit test suite (JUnit XML output)
+        run: |
+          mkdir -p quality/results
+          vendor/bin/phpunit --log-junit quality/results/phpunit-junit.xml
+
+      - name: Upload PHPUnit JUnit XML artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phpunit-junit-results
+          path: quality/results/phpunit-junit.xml
+          retention-days: 30
